@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Dabrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">DX</div>
+    <div class="splash-name">DABRIX</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen">
+    <div class="login-wrap">
+      <div class="login-brand">
+        <div class="brand-icon">DX</div>
+        <h1 class="brand-name">DABRIX</h1>
+        <p class="brand-tagline">Your personal assistant</p>
+      </div>
+      <div class="login-card">
+        <button id="google-btn" class="btn-google">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <div class="divider"><span>or</span></div>
+        <button id="guest-btn" class="btn-guest">
+          <i class="fas fa-user-circle"></i> Continue as Guest
+        </button>
+        <p class="login-note">Google Sign In requires setting up your Client ID in server.js</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CHAT SCREEN -->
+  <div id="chat-screen" class="screen hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">DX</div>
+        <button id="sidebar-close" class="icon-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">G</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Guest</div>
+          <div class="user-type" id="sidebar-type">Guest Account</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="nav-chat"><i class="fas fa-comment-dots"></i> Chat</button>
+        <button class="nav-item" id="nav-history"><i class="fas fa-history"></i> History</button>
+        <button class="nav-item" id="nav-settings"><i class="fas fa-sliders-h"></i> Settings</button>
+        <button class="nav-item" id="nav-help"><i class="fas fa-circle-question"></i> Help</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="nav-item logout"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+      </div>
+    </aside>
+    <div id="overlay" class="overlay hidden"></div>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-title">
+          <span class="topbar-logo">DX</span>
+          <span>Dabrix</span>
+        </div>
+        <div class="topbar-right">
+          <div class="status-dot" id="status-dot" title="Online"></div>
+          <div class="user-chip" id="topbar-user">Guest</div>
+        </div>
+      </header>
+
+      <!-- CHAT MESSAGES -->
+      <div class="chat-area" id="chat-area">
+        <div class="chat-welcome" id="chat-welcome">
+          <div class="welcome-icon">DX</div>
+          <h2>Hi, I'm Dabrix</h2>
+          <p>Ask me anything — math, weather, news, definitions, or just chat.</p>
+          <div class="quick-actions">
+            <button class="qa-btn" data-msg="What can you do?"><i class="fas fa-list"></i> Capabilities</button>
+            <button class="qa-btn" data-msg="weather in Tokyo"><i class="fas fa-cloud-sun"></i> Weather</button>
+            <button class="qa-btn" data-msg="latest news about technology"><i class="fas fa-newspaper"></i> News</button>
+            <button class="qa-btn" data-msg="calculate 15% of 850"><i class="fas fa-calculator"></i> Math</button>
+          </div>
+        </div>
+        <div id="messages"></div>
+        <div id="typing-indicator" class="typing hidden">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <span class="typing-label">Dabrix is thinking…</span>
+        </div>
+      </div>
+
+      <!-- INPUT AREA -->
+      <div class="input-area">
+        <div class="toolbar">
+          <button class="tool-btn" id="clear-tool" title="Clear chat"><i class="fas fa-broom"></i></button>
+        </div>
+        <div class="input-row">
+          <button id="voice-btn" class="icon-btn voice-btn" title="Voice input"><i class="fas fa-microphone"></i></button>
+          <textarea id="msg-input" placeholder="Message Dabrix…" rows="1"></textarea>
+          <button id="send-btn" class="send-btn" title="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HISTORY PANEL -->
+  <div id="history-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>History</h3>
+      <button class="icon-btn" id="history-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="history-list" class="panel-body"></div>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="settings-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>Settings</h3>
+      <button class="icon-btn" id="settings-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-body">
+      <div class="setting-group">
+        <label>Theme</label>
+        <div class="theme-options">
+          <button class="theme-opt active" data-theme="dark">Dark</button>
+          <button class="theme-opt" data-theme="light">Light</button>
+          <button class="theme-opt" data-theme="amoled">AMOLED</button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Font Size <span id="font-label">16px</span></label>
+        <input type="range" id="font-slider" min="13" max="22" value="16">
+      </div>
+      <div class="setting-group">
+        <label>Clear all history</label>
+        <button class="danger-btn" id="clear-history-btn"><i class="fas fa-trash"></i> Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP PANEL -->
+  <div id="help-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>Help</h3>
+      <button class="icon-btn" id="help-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-body help-body">
+      <h4><i class="fas fa-calculator"></i> Math</h4>
+      <p>Type: "calculate 45 * 12", "sqrt 256", "15% of 500"</p>
+      <h4><i class="fas fa-exchange-alt"></i> Conversions</h4>
+      <p>Type: "10 kg to lbs", "100°F to C", "5 miles to km"</p>
+      <h4><i class="fas fa-cloud-sun"></i> Weather</h4>
+      <p>Type: "weather in London"</p>
+      <h4><i class="fas fa-newspaper"></i> News</h4>
+      <p>Type: "latest news about AI"</p>
+      <h4><i class="fas fa-microphone"></i> Voice Input</h4>
+      <p>Tap the mic, speak, tap again to stop</p>
+      <h4><i class="fab fa-google"></i> Google Sign In</h4>
+      <p>Edit server.js and add your Google Client ID from <a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a></p>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script id="google-gsi" src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="script.js"></script>
+</body>
+</html>
